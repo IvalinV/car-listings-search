@@ -32,7 +32,7 @@ class Car24Scraper extends Scraper
             Log::error("Failed to scrape car24.bg ads for page $page - {$e->getMessage()}");
         }
 
-        $results = $response->json('data.adverts');
+        $results = $response->json('data.adverts') ?? [];
 
         return Arr::map($results, function ($item) {
             $images_array = Arr::get($item, 'bigPics', []);

@@ -66,3 +66,9 @@ it('scrapes and merges car24 popular and other makes', function (): void {
         ->and($makes)->toContain(['name' => 'Abarth', 'slug' => 'abarth'])
         ->and(collect($makes)->pluck('name')->all())->toContain('Audi', 'BMW', 'Acura');
 });
+
+it('returns no listings when car24 adverts are null', function (): void {
+    Http::fake(['api.car24.bg/*' => Http::response(['data' => ['adverts' => null]])]);
+
+    expect((new Car24Scraper)->scrape())->toBe([]);
+});
