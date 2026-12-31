@@ -14,7 +14,7 @@
         "jenssegers/imagehash": "^0.11.0",
         "laravel/framework": "^13.0",
         "laravel/tinker": "^3.0",
-        "livewire/livewire": "^4.1",
+        "livewire/livewire": "4.4.14",
         "symfony/dom-crawler": "^8.1"
     },
     "require-dev": {
